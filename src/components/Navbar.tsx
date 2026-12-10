@@ -1,17 +1,22 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { Menu, X } from 'lucide-react';
+import WoletBrandMark from './WoletBrandMark';
+import { TopRunningBar, PillLink, WOLET_EASE } from './MotionPrimitives';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
-      const nextScrolled = window.scrollY > 12;
-      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      const next = window.scrollY > 40;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -20,207 +25,233 @@ export default function Navbar() {
 
   useEffect(() => {
     setIsOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsOpen(false);
-        requestAnimationFrame(() => {
-          menuButtonRef.current?.focus();
-        });
+        requestAnimationFrame(() => menuButtonRef.current?.focus());
       }
     };
 
     const handleResize = () => {
-      if (window.innerWidth >= 1024) {
-        setIsOpen(false);
-      }
+      if (window.innerWidth >= 1024) setIsOpen(false);
     };
 
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleKey);
     window.addEventListener('resize', handleResize);
     return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
       window.removeEventListener('resize', handleResize);
     };
   }, [isOpen]);
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Ride', path: '/ride' },
-    { name: 'Services', path: '/services' },
-    { name: 'Drive with WOLET', path: '/drive' },
-    { name: 'About', path: '/about' },
-    { name: 'Contact', path: '/contact' },
+  const handleHashNav = (hash: string) => {
+    setIsOpen(false);
+    if (location.pathname === '/') {
+      const el = document.getElementById(hash);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    navigate('/');
+    setTimeout(() => {
+      const el = document.getElementById(hash);
+      el?.scrollIntoView({ behavior: 'smooth' });
+    }, 80);
+  };
+
+  const navItems = [
+    { label: 'Ride', type: 'route' as const, target: '/ride' },
+    { label: 'Drive', type: 'route' as const, target: '/drive' },
+    { label: 'Safety', type: 'hash' as const, target: 'safety' },
+    { label: 'About', type: 'route' as const, target: '/about' },
+    { label: 'Contact', type: 'route' as const, target: '/contact' },
   ];
+
+  const isHome = location.pathname === '/';
 
   return (
     <>
+      {isHome && <TopRunningBar />}
+
       <header
-        className={`fixed top-0 inset-x-0 lg:sticky lg:top-0 z-50 transition-[background-color,box-shadow] duration-200 border-b border-white/10 pt-[env(safe-area-inset-top)] lg:pt-0 ${
+        className={`wolet-blue-surface sticky top-0 inset-x-0 z-50 transition-[background-color,border-color] duration-300 ${
           scrolled
-            ? 'bg-[#0143B0]/98 backdrop-blur-md shadow-xl lg:py-2.5'
-            : 'bg-[#0143B0] lg:py-3.5'
+            ? 'bg-[var(--blue-dark)] border-b border-white/15'
+            : 'bg-[var(--wolet-blue)] border-b border-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto mobile-px sm:px-6 lg:px-8">
-          <div className="h-14 sm:h-16 lg:h-auto flex items-center justify-between gap-2 sm:gap-6">
-            {/* Brand Logo */}
+        <div className="wolet-container">
+          <div
+            className={`flex items-center justify-between gap-8 transition-[height] duration-300 ${
+              scrolled ? 'h-16' : 'h-[68px] lg:h-[78px]'
+            }`}
+          >
             <Link
               to="/"
-              onClick={() => setIsOpen(false)}
-              className="flex flex-col justify-center min-h-[44px] group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21F] rounded-lg shrink-0"
+              aria-label="WOLET Home"
+              className="inline-flex items-center min-h-[44px] rounded-lg whitespace-nowrap shrink-0"
             >
-              <span className="text-lg sm:text-3xl lg:text-[2rem] font-extrabold tracking-wider text-[#FFD21F] leading-none group-hover:opacity-95 transition-opacity whitespace-nowrap">
-                WOLET
-              </span>
-              <span className="text-[7.5px] sm:text-[10px] uppercase tracking-widest font-bold text-white/85 mt-0.5 whitespace-nowrap">
-                Your Smart Transit Partner
-              </span>
+              <WoletBrandMark tone="yellow" size="md" />
             </Link>
 
-            {/* Desktop Navigation (1024px+) */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden lg:flex items-center space-x-1 xl:space-x-2"
+              className="hidden lg:flex items-center gap-8"
             >
-              {navLinks.map((link) => {
-                const isActive = location.pathname === link.path;
+              {navItems.map((item) => {
+                const isActive =
+                  item.type === 'route' && location.pathname === item.target;
+
+                if (item.type === 'hash') {
+                  return (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => handleHashNav(item.target)}
+                      className="text-sm font-medium text-white hover:text-[var(--wolet-yellow)] transition-colors py-2 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  );
+                }
+
                 return (
                   <Link
-                    key={link.name}
-                    to={link.path}
-                    className={`px-2.5 xl:px-3.5 py-2 rounded-lg text-sm font-medium transition-colors relative whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21F] ${
-                      isActive ? 'text-[#FFD21F]' : 'text-white/95 hover:text-[#FFD21F]'
+                    key={item.label}
+                    to={item.target}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`relative text-sm font-medium transition-colors py-2 whitespace-nowrap shrink-0 ${
+                      isActive
+                        ? 'text-[var(--wolet-yellow)]'
+                        : 'text-white hover:text-[var(--wolet-yellow)]'
                     }`}
                   >
-                    {link.name}
+                    {item.label}
                     {isActive && (
-                      <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#FFD21F] rounded-full" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--wolet-yellow)]"
+                      />
                     )}
                   </Link>
                 );
               })}
             </nav>
 
-            {/* Desktop CTA Button */}
             <div className="hidden lg:flex items-center shrink-0">
-              <Link
-                to="/ride"
-                className="inline-flex items-center space-x-2 bg-[#FFD21F] hover:bg-[#f6c612] text-[#0143B0] font-bold px-5 py-2.5 rounded-xl shadow-md transition-transform hover:-translate-y-0.5 text-sm whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              <PillLink
+                to={isHome ? '#download-app' : '/#download-app'}
+                onClick={isHome ? () => handleHashNav('download-app') : undefined}
+                variant="primary"
+                showArrow={false}
+                className="!px-5 !min-h-[42px] !text-sm"
               >
-                <span>Explore WOLET</span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
-              </Link>
+                Download app
+              </PillLink>
             </div>
 
-            {/* Mobile & Tablet Controls (< 1024px) */}
-            <div className="lg:hidden flex items-center gap-1.5 sm:gap-3 shrink-0">
-              <Link
-                to="/ride"
-                onClick={() => setIsOpen(false)}
-                className="inline-flex items-center justify-center bg-[#FFD21F] hover:bg-[#f6c612] text-[#0143B0] font-bold px-3 sm:px-4 min-h-[40px] sm:min-h-[44px] min-w-[44px] rounded-lg sm:rounded-xl text-xs sm:text-sm shadow-sm whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                Explore
-              </Link>
+            <div className="lg:hidden flex items-center gap-2 shrink-0">
               <button
                 ref={menuButtonRef}
                 type="button"
-                onClick={() => setIsOpen((prev) => !prev)}
-                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-white hover:text-[#FFD21F] hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21F]"
+                onClick={() => setIsOpen((v) => !v)}
                 aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isOpen}
-                aria-controls="mobile-navigation-drawer"
+                aria-controls="mobile-fullscreen-menu"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full text-white hover:text-[var(--wolet-yellow)] hover:bg-white/10 transition-colors"
               >
-                {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {isOpen ? (
+                  <X strokeWidth={1.75} className="w-6 h-6" />
+                ) : (
+                  <Menu strokeWidth={1.75} className="w-6 h-6" />
+                )}
               </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Fixed Header Spacer on Mobile & Tablet (< 1024px) so page headings are never hidden */}
-      <div
-        aria-hidden="true"
-        className="lg:hidden h-[calc(3.5rem+1px)] sm:h-[calc(4rem+1px)] shrink-0"
-        style={{ paddingTop: 'env(safe-area-inset-top)' }}
-      />
-
-      {/* Mobile & Tablet Backdrop Overlay */}
-      <div
-        className={`lg:hidden fixed inset-x-0 bottom-0 top-[calc(3.5rem+1px+env(safe-area-inset-top))] sm:top-[calc(4rem+1px+env(safe-area-inset-top))] bg-black/50 backdrop-blur-[2px] z-[45] transition-opacity duration-200 ${
-          isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none invisible'
-        }`}
-        aria-hidden="true"
-        onClick={() => setIsOpen(false)}
-      />
-
-      {/* Mobile & Tablet Navigation Drawer */}
-      <nav
-        id="mobile-navigation-drawer"
-        aria-label="Mobile Navigation"
-        aria-hidden={!isOpen}
-        className={`lg:hidden fixed left-0 right-0 top-[calc(3.5rem+1px+env(safe-area-inset-top))] sm:top-[calc(4rem+1px+env(safe-area-inset-top))] bg-[#0143B0] border-t border-white/15 shadow-2xl z-[48] max-h-[calc(100dvh-3.5rem-1px-env(safe-area-inset-top))] sm:max-h-[calc(100dvh-4rem-1px-env(safe-area-inset-top))] overflow-y-auto overscroll-contain transition-[opacity,transform,visibility] duration-200 ease-out ${
-          isOpen
-            ? 'opacity-100 translate-y-0 pointer-events-auto visible'
-            : 'opacity-0 -translate-y-2 pointer-events-none invisible'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto mobile-px sm:px-6 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-2">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
-              return (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  tabIndex={isOpen ? 0 : -1}
-                  onClick={() => setIsOpen(false)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between min-h-[46px] sm:min-h-[48px] px-4 py-2.5 sm:py-3 rounded-xl text-[15px] sm:text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21F] ${
-                    isActive
-                      ? 'bg-white/15 text-[#FFD21F] font-semibold border border-[#FFD21F]/30'
-                      : 'text-white hover:bg-white/10 hover:text-[#FFD21F]'
-                  }`}
+      {/* Mobile Full-Screen Bold Blue Menu */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.nav
+            id="mobile-fullscreen-menu"
+            aria-label="Mobile Navigation"
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: WOLET_EASE }}
+            className="wolet-blue-surface lg:hidden fixed inset-0 z-40 bg-[var(--wolet-blue)] text-white flex flex-col justify-between pt-24 pb-10 px-6 overflow-y-auto"
+          >
+            <div className="space-y-1 pt-4">
+              {[
+                { label: 'Home', type: 'route' as const, target: '/' },
+                ...navItems,
+                { label: 'Services', type: 'route' as const, target: '/services' },
+                { label: 'Help & FAQs', type: 'route' as const, target: '/help' },
+              ].map((item, idx) => (
+                <motion.div
+                  key={item.label}
+                  initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.08,
+                    ease: WOLET_EASE,
+                  }}
                 >
-                  <span>{link.name}</span>
-                  {isActive && (
-                    <span className="w-2 h-2 rounded-full bg-[#FFD21F] shrink-0" aria-hidden="true" />
+                  {item.type === 'hash' ? (
+                    <button
+                      type="button"
+                      onClick={() => handleHashNav(item.target)}
+                      className="w-full text-left font-display text-3xl font-extrabold tracking-[-0.03em] py-3 border-b border-white/15 text-white hover:text-[var(--wolet-yellow)] transition-colors"
+                    >
+                      {item.label}
+                    </button>
+                  ) : (
+                    <Link
+                      to={item.target}
+                      onClick={() => setIsOpen(false)}
+                      className="block font-display text-3xl font-extrabold tracking-[-0.03em] py-3 border-b border-white/15 text-white hover:text-[var(--wolet-yellow)] transition-colors"
+                    >
+                      {item.label}
+                    </Link>
                   )}
-                </Link>
-              );
-            })}
-          </div>
+                </motion.div>
+              ))}
+            </div>
 
-          <div className="pt-4 mt-2 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Link
-              to="/ride"
-              tabIndex={isOpen ? 0 : -1}
-              onClick={() => setIsOpen(false)}
-              className="w-full min-h-[48px] flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/15 text-white border border-white/25 font-bold py-3 px-4 rounded-xl text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21F]"
-            >
-              <span>Plan a Ride</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </Link>
-            <Link
-              to="/drive"
-              tabIndex={isOpen ? 0 : -1}
-              onClick={() => setIsOpen(false)}
-              className="w-full min-h-[48px] flex items-center justify-center space-x-2 bg-[#FFD21F] hover:bg-[#f6c612] text-[#0143B0] font-bold py-3 px-4 rounded-xl shadow-lg text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <span>Become a Partner</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </Link>
-          </div>
-        </div>
-      </nav>
+            <div className="pt-8 space-y-3">
+              <PillLink
+                to="/ride"
+                onClick={() => setIsOpen(false)}
+                variant="primary"
+                className="w-full"
+              >
+                Book a ride
+              </PillLink>
+              <PillLink
+                to="/drive"
+                onClick={() => setIsOpen(false)}
+                variant="outline-blue"
+                className="w-full"
+              >
+                Become a driver
+              </PillLink>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </>
   );
 }

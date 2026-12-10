@@ -146,10 +146,10 @@ export default function LocationAutocompleteInput({
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'ArrowDown' && suggestions.length) {
       event.preventDefault();
-      setHighlightedIndex((current) => current < suggestions.length - 1 ? current + 1 : 0);
+      setHighlightedIndex((current) => (current < suggestions.length - 1 ? current + 1 : 0));
     } else if (event.key === 'ArrowUp' && suggestions.length) {
       event.preventDefault();
-      setHighlightedIndex((current) => current > 0 ? current - 1 : suggestions.length - 1);
+      setHighlightedIndex((current) => (current > 0 ? current - 1 : suggestions.length - 1));
     } else if (event.key === 'Enter' && highlightedIndex >= 0 && suggestions[highlightedIndex]) {
       event.preventDefault();
       selectSuggestion(suggestions[highlightedIndex]);
@@ -166,14 +166,17 @@ export default function LocationAutocompleteInput({
     resetSession();
   };
 
-  const showDropdown = isFocused && !selectedLocation && textValue.trim().length >= 2 &&
+  const showDropdown =
+    isFocused &&
+    !selectedLocation &&
+    textValue.trim().length >= 2 &&
     (isLoading || suggestions.length > 0 || Boolean(autocompleteError));
   const displayError = geoError || validationError || autocompleteError;
 
   return (
     <div ref={containerRef} className="space-y-1.5 relative">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <label htmlFor={id} className="block text-xs font-bold uppercase tracking-wider text-[#14243A]">
+        <label htmlFor={id} className="block text-xs font-semibold text-[var(--navy)]">
           {label} *
         </label>
         {allowCurrentLocation && (
@@ -181,9 +184,13 @@ export default function LocationAutocompleteInput({
             type="button"
             onClick={handleUseCurrentLocation}
             disabled={isLocating}
-            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#0759A6] hover:text-[#08264A] bg-sky-50 hover:bg-sky-100 disabled:opacity-50 transition-colors min-h-[44px] sm:min-h-[36px] py-2 sm:py-1.5 px-3 sm:px-2.5 rounded-lg whitespace-nowrap"
+            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[var(--navy)] bg-[var(--wolet-yellow)] hover:bg-[var(--yellow-dark)] disabled:opacity-50 transition-colors min-h-[44px] sm:min-h-[36px] py-2 sm:py-1.5 px-3.5 rounded-full whitespace-nowrap cursor-pointer"
           >
-            {isLocating ? <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" /> : <LocateFixed className="w-3.5 h-3.5 shrink-0" />}
+            {isLocating ? (
+              <Loader2 strokeWidth={1.75} className="w-3.5 h-3.5 animate-spin shrink-0" />
+            ) : (
+              <LocateFixed strokeWidth={1.75} className="w-3.5 h-3.5 shrink-0" />
+            )}
             <span>{isLocating ? 'Locating...' : 'Use Current Location'}</span>
           </button>
         )}
@@ -191,7 +198,11 @@ export default function LocationAutocompleteInput({
 
       <div className="relative">
         <div className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
-          {iconType === 'pickup' ? <MapPin className="w-4 h-4 text-[#0759A6]" /> : <Navigation className="w-4 h-4 text-[#0759A6]" />}
+          {iconType === 'pickup' ? (
+            <MapPin strokeWidth={1.75} className="w-4 h-4 text-[var(--wolet-blue)]" />
+          ) : (
+            <Navigation strokeWidth={1.75} className="w-4 h-4 text-[var(--wolet-blue)]" />
+          )}
         </div>
         <input
           id={id}
@@ -217,44 +228,99 @@ export default function LocationAutocompleteInput({
             setHighlightedIndex(-1);
           }}
           onKeyDown={handleKeyDown}
-          className={'w-full min-h-[48px] sm:min-h-[46px] bg-white border rounded-xl pl-10 pr-20 sm:pr-16 py-2.5 text-base sm:text-sm text-[#14243A] focus:outline-none focus:ring-2 transition-shadow ' + (
-            displayError ? 'border-rose-400 focus:ring-rose-300' :
-            selectedLocation ? 'border-emerald-500 focus:ring-emerald-200' :
-            'border-slate-300 focus:ring-[#0759A6]'
-          )}
+          className={
+            'w-full min-h-[48px] bg-white border rounded-[16px] pl-10 pr-20 sm:pr-16 py-2.5 text-base sm:text-sm text-[var(--navy)] placeholder:text-[var(--muted-light)]/70 focus:outline-none focus:ring-2 transition-shadow ' +
+            (displayError
+              ? 'border-rose-500 focus:ring-rose-200'
+              : selectedLocation
+                ? 'border-emerald-600 focus:ring-emerald-200'
+                : 'border-[var(--line-light)] focus:ring-[var(--wolet-yellow)] focus:border-[var(--wolet-blue)]')
+          }
         />
         <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center space-x-1">
-          {(isFetchingDetails || isLocating) && <Loader2 className="w-4 h-4 text-[#0759A6] animate-spin" />}
-          {selectedLocation && !isFetchingDetails && !isLocating && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-label="Valid location selected" />}
+          {(isFetchingDetails || isLocating) && (
+            <Loader2 strokeWidth={1.75} className="w-4 h-4 text-[var(--wolet-blue)] animate-spin" />
+          )}
+          {selectedLocation && !isFetchingDetails && !isLocating && (
+            <CheckCircle2
+              strokeWidth={1.75}
+              className="w-4 h-4 text-emerald-600 shrink-0"
+              aria-label="Valid location selected"
+            />
+          )}
           {textValue.length > 0 && (
-            <button type="button" onClick={handleClear} aria-label={'Clear ' + label}
-              className="min-w-[40px] min-h-[40px] sm:min-w-[34px] sm:min-h-[34px] inline-flex items-center justify-center text-slate-400 hover:text-[#14243A] rounded-full hover:bg-slate-100 transition-colors">
-              <X className="w-4 h-4" />
+            <button
+              type="button"
+              onClick={handleClear}
+              aria-label={'Clear ' + label}
+              className="min-w-[40px] min-h-[40px] sm:min-w-[34px] sm:min-h-[34px] inline-flex items-center justify-center text-[var(--muted-light)] hover:text-[var(--navy)] rounded-full hover:bg-[var(--paper)] transition-colors cursor-pointer"
+            >
+              <X strokeWidth={1.75} className="w-4 h-4" />
             </button>
           )}
         </div>
       </div>
 
       {showDropdown && (
-        <div id={id + '-listbox'} role="listbox"
-          className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-2xl z-40 max-h-56 sm:max-h-64 overflow-y-auto overscroll-contain divide-y divide-slate-100">
-          {isLoading && <div className="flex items-center space-x-2 px-4 py-3 text-xs text-[#667085]"><Loader2 className="w-4 h-4 animate-spin text-[#0759A6]" /><span>Searching locations in Sri Lanka...</span></div>}
-          {!isLoading && autocompleteError && <div className="px-4 py-3 text-xs text-rose-600 flex items-center space-x-2"><AlertCircle className="w-4 h-4 shrink-0" /><span>{autocompleteError}</span></div>}
-          {!isLoading && !autocompleteError && suggestions.map((suggestion, index) => (
-            <button key={suggestion.id} type="button" role="option" aria-selected={index === highlightedIndex}
-              onMouseDown={(event) => { event.preventDefault(); selectSuggestion(suggestion); }}
-              className={'w-full text-left px-3.5 sm:px-4 py-3 min-h-[48px] flex items-start space-x-3 transition-colors ' + (index === highlightedIndex ? 'bg-sky-50' : 'hover:bg-slate-50')}>
-              <MapPin className="w-4 h-4 text-[#0759A6] shrink-0 mt-0.5" />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#14243A] truncate">{suggestion.mainText}</p>
-                <p className="text-xs text-[#667085] truncate">{suggestion.secondaryText}</p>
-              </div>
-            </button>
-          ))}
+        <div
+          id={id + '-listbox'}
+          role="listbox"
+          className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-[var(--line-light)] rounded-[20px] shadow-[0_18px_40px_-18px_rgba(11,37,69,0.22)] z-40 max-h-56 sm:max-h-64 overflow-y-auto overscroll-contain divide-y divide-[var(--line-light)]"
+        >
+          {isLoading && (
+            <div className="flex items-center space-x-2 px-4 py-3 text-xs text-[var(--muted-light)]">
+              <Loader2 strokeWidth={1.75} className="w-4 h-4 animate-spin text-[var(--wolet-blue)]" />
+              <span>Searching locations in Sri Lanka...</span>
+            </div>
+          )}
+          {!isLoading && autocompleteError && (
+            <div className="px-4 py-3 text-xs text-rose-600 flex items-center space-x-2">
+              <AlertCircle strokeWidth={1.75} className="w-4 h-4 shrink-0" />
+              <span>{autocompleteError}</span>
+            </div>
+          )}
+          {!isLoading &&
+            !autocompleteError &&
+            suggestions.map((suggestion, index) => (
+              <button
+                key={suggestion.id}
+                type="button"
+                role="option"
+                aria-selected={index === highlightedIndex}
+                onMouseDown={(event) => {
+                  event.preventDefault();
+                  selectSuggestion(suggestion);
+                }}
+                className={
+                  'w-full text-left px-3.5 sm:px-4 py-3 min-h-[48px] flex items-start space-x-3 transition-colors cursor-pointer ' +
+                  (index === highlightedIndex
+                    ? 'bg-[var(--wolet-yellow)]/25'
+                    : 'hover:bg-[var(--paper)]')
+                }
+              >
+                <MapPin
+                  strokeWidth={1.75}
+                  className="w-4 h-4 text-[var(--wolet-blue)] shrink-0 mt-0.5"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-[var(--navy)] truncate">
+                    {suggestion.mainText}
+                  </p>
+                  <p className="text-xs text-[var(--muted-light)] truncate">
+                    {suggestion.secondaryText}
+                  </p>
+                </div>
+              </button>
+            ))}
         </div>
       )}
 
-      {displayError && <p className="text-xs text-rose-600 flex items-center space-x-1.5 pt-0.5" role="alert"><AlertCircle className="w-3.5 h-3.5 shrink-0" /><span>{displayError}</span></p>}
+      {displayError && (
+        <p className="text-xs text-rose-600 flex items-center space-x-1.5 pt-0.5" role="alert">
+          <AlertCircle strokeWidth={1.75} className="w-3.5 h-3.5 shrink-0" />
+          <span>{displayError}</span>
+        </p>
+      )}
     </div>
   );
 }

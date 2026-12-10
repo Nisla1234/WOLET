@@ -1,152 +1,270 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle } from 'lucide-react';
-import colomboLotusHeroImg from '../assets/images/colombo-lotus-hero.png';
-import passengerRidesImg from '../assets/images/passenger-rides.png';
-import tuktukRidesImg from '../assets/images/tuktuk-rides.png';
+import { CheckCircle2 } from 'lucide-react';
+import { usePageMetadata } from '../hooks/usePageMetadata';
+import { Reveal, SafeImage, PillLink } from '../components/MotionPrimitives';
+// REPLACE WITH REAL WOLET PHOTO
+import sedanCarImg from '../assets/images/colombo_sedan_car_1796928486242.jpg';
+// REPLACE WITH REAL WOLET PHOTO
+import miniCarImg from '../assets/images/colombo_mini_car_1796928485773.jpg';
+// REPLACE WITH REAL WOLET PHOTO
+import tukStreetImg from '../assets/images/colombo_tuktuk_street_1796928485898.jpg';
+// REPLACE WITH REAL WOLET PHOTO
+import passengerVanImg from '../assets/images/colombo_passenger_van_1796928487712.jpg';
+// REPLACE WITH REAL WOLET PHOTO
 import bikeRidesImg from '../assets/images/bike-rides.png';
 
 export default function Services() {
+  usePageMetadata({
+    title: 'Services – Tuk, Mini Car, Car, Van & Bike Rides | WOLET',
+    description:
+      'Explore WOLET mobility categories in Sri Lanka: Passenger Rides, Mini Cars, Tuk Tuk Rides, Vans, and Bike Rides across urban and suburban routes.',
+  });
+
   const servicesList = [
     {
-      id: 'passenger',
-      title: 'Passenger Rides',
-      subtitle: 'Comfortable Sedan & Hatchback Rides',
-      description: 'Travel comfortably and safely across Sri Lanka with professional driver-partners.',
-      image: passengerRidesImg,
-      status: 'Proposed Category',
-      features: ['Air-conditioned comfort', 'Professional driver-partners', 'Urban and suburban travel'],
-      link: '/ride',
+      id: 'tuk',
+      num: '01',
+      title: 'Tuk Tuk Rides',
+      subtitle: 'Local Three-Wheeler Transit',
+      capacity: 'Up to 3 Passengers',
+      bestFor: 'Neighborhood lanes, markets & short city hops',
+      description:
+        'A convenient local ride built for busy Sri Lankan city streets and daily errands.',
+      image: tukStreetImg,
+      features: [
+        'Ideal for city traffic',
+        'Local area driver-partners',
+        'Clear route guidance',
+      ],
+      link: '/services/tuktuk',
+      cta: 'Explore Tuk Rides',
     },
     {
-      id: 'tuktuk',
-      title: 'Tuk Tuk Rides',
-      subtitle: 'Iconic Sri Lankan Three-Wheeler Transit',
-      description: 'A convenient, iconic local ride for everyone across busy city streets.',
-      image: tuktukRidesImg,
-      status: 'Proposed Category',
-      features: ['Ideal for city traffic', 'Local expert drivers', 'Transparent fare estimates'],
-      link: '/services/tuktuk',
+      id: 'mini',
+      num: '02',
+      title: 'Mini Car Rides',
+      subtitle: 'Compact City Hatchback',
+      capacity: 'Up to 3 Passengers',
+      bestFor: 'Everyday errands & solo or pair commutes',
+      description:
+        'Air-conditioned compact cars designed for practical everyday travel across town.',
+      image: miniCarImg,
+      features: [
+        'Air-conditioned comfort',
+        'Easy urban parking & pickup',
+        'Verified driver-partners',
+      ],
+      link: '/ride?category=sedan',
+      cta: 'Plan Mini Car Ride',
+    },
+    {
+      id: 'passenger',
+      num: '03',
+      title: 'Passenger Rides (Car)',
+      subtitle: 'Sedan Comfort Transit',
+      capacity: 'Up to 4 Passengers',
+      bestFor: 'Family trips, coastal runs & office commutes',
+      description:
+        'Travel comfortably across Sri Lanka with verified independent driver-partners.',
+      image: sedanCarImg,
+      features: [
+        'Spacious trunk & seating',
+        'Verified driver-partners',
+        'Urban and suburban travel',
+      ],
+      link: '/ride?category=sedan',
+      cta: 'Plan Car Ride',
+    },
+    {
+      id: 'van',
+      num: '04',
+      title: 'Van Rides',
+      subtitle: 'Group & Airport Travel',
+      capacity: 'Group Travel',
+      bestFor: 'Family outings, luggage & airport transfers',
+      description:
+        'Comfortable vans with extra luggage capacity for group commutes and long routes.',
+      image: passengerVanImg,
+      features: [
+        'Group & family capacity',
+        'Extra luggage room',
+        'Colombo & Katunayake routes',
+      ],
+      link: '/ride?category=sedan',
+      cta: 'Plan Van Ride',
     },
     {
       id: 'bike',
+      num: '05',
       title: 'Bike Rides',
-      subtitle: 'Fast & Flexible Solo Commuting',
-      description: 'Quick and flexible travel option to beat traffic and arrive promptly.',
+      subtitle: 'Fast Solo Commuting',
+      capacity: '1 Passenger',
+      bestFor: 'Solo peak-hour commutes & quick errands',
+      description:
+        'Quick and flexible solo travel to get through traffic and arrive on time.',
       image: bikeRidesImg,
-      status: 'Proposed Category',
-      features: ['Quick transit times', 'Nimble urban navigation', 'Cost-effective daily commute'],
-      link: '/ride',
+      features: [
+        'Quick transit times',
+        'Nimble urban navigation',
+        'Built for solo commuting',
+      ],
+      link: '/ride?category=bike',
+      cta: 'Plan Bike Ride',
     },
   ];
 
   return (
-    <div className="bg-white text-[#14243A]">
-      {/* Hero Banner */}
-      <section className="relative bg-[#0143B0] text-white py-7 sm:py-16 lg:py-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={colomboLotusHeroImg}
-            alt="Colombo Lotus Tower and city roads"
-            decoding="async"
-            className="w-full h-full object-cover object-center opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0143B0] via-[#0143B0]/90 to-[#0143B0]/55" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto mobile-px sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-2.5 sm:space-y-4">
-            <h1 className="fluid-page-title font-extrabold tracking-tight">
-              Smart Mobility <span className="text-[#FFD21F]">Solutions</span>
+    <div className="bg-[var(--paper)] text-[var(--navy)]">
+      {/* Page Hero (--wolet-blue) */}
+      <section className="bg-[var(--wolet-blue)] text-white py-14 sm:py-20 lg:py-24">
+        <div className="wolet-container">
+          <div className="max-w-3xl space-y-4">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--wolet-yellow)]">
+              Mobility Categories
+            </p>
+            <h1 className="wolet-page-h1 text-white">
+              Vehicle options for <span className="text-[var(--wolet-yellow)]">every trip.</span>
             </h1>
-            <p className="text-sm sm:text-lg lg:text-xl text-white/90 font-medium max-w-2xl leading-relaxed">
-              Designed to connect passengers with independent driver-partners across Sri Lanka.
+            <p className="text-sm sm:text-lg text-[var(--muted-blue)] max-w-2xl leading-relaxed">
+              Connecting passengers with independent driver-partners across Sri Lanka through dedicated local transport categories.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Services Grid Section */}
-      <section className="py-8 sm:py-14 lg:py-20">
-        <div className="max-w-7xl mx-auto mobile-px sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-12 space-y-2 sm:space-y-3">
-            <h2 className="fluid-section-title font-extrabold text-[#14243A]">
-              Choose Your Journey Category
-            </h2>
-            <p className="text-[#667085] text-sm sm:text-base">
-              Whether you need a spacious sedan for family travel, a tuk-tuk for daily errands, or a bike to beat traffic, WOLET offers dedicated mobility categories.
-            </p>
-          </div>
+      {/* Services Grid (--paper) */}
+      <section className="wolet-section-pad bg-[var(--paper)]">
+        <div className="wolet-container space-y-12">
+          <Reveal>
+            <div className="max-w-2xl space-y-3">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--wolet-blue)]">
+                Ride Categories
+              </p>
+              <h2 className="wolet-section-h2 text-[var(--navy)]">
+                Choose your ride category.
+              </h2>
+              <p className="text-[var(--muted-light)] text-sm sm:text-base leading-relaxed">
+                Whether you need a tuk-tuk for short errands, a car or van for family trips, or a bike during rush hour, pick the vehicle that fits your route.
+              </p>
+            </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-            {servicesList.map((service) => (
-              <article
-                key={service.id}
-                className="bg-white rounded-2xl sm:rounded-3xl shadow-lg sm:shadow-xl border border-slate-200 overflow-hidden flex flex-col justify-between group hover:shadow-2xl transition-all duration-300"
-              >
-                <div>
-                  <div className="relative aspect-[16/9] sm:aspect-[16/10] max-h-[190px] sm:max-h-none overflow-hidden bg-slate-100">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 bg-[#0143B0]/90 backdrop-blur-md text-[#FFD21F] text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-lg sm:rounded-xl shadow-md">
-                      {service.status}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+            {servicesList.map((service, idx) => (
+              <Reveal key={service.id} delay={idx * 0.05} className="flex">
+                <article className="w-full bg-white rounded-[20px] border border-[var(--line-light)] overflow-hidden flex flex-col justify-between group hover:-translate-y-1.5 hover:border-[var(--wolet-blue)] transition-all duration-300">
+                  <div>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[var(--wolet-blue)]">
+                      {/* REPLACE WITH REAL WOLET PHOTO */}
+                      <SafeImage
+                        src={service.image}
+                        alt={service.title}
+                        width={640}
+                        height={400}
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                        fallbackTitle={service.title}
+                      />
+                    </div>
+                    <div className="p-6 sm:p-7 space-y-4">
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-bold text-[var(--wolet-blue)] tabular-nums">
+                          {service.num} · {service.capacity}
+                        </p>
+                        <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[var(--navy)]">
+                          {service.title}
+                        </h3>
+                        <p className="text-xs font-medium text-[var(--muted-light)]">
+                          {service.subtitle}
+                        </p>
+                      </div>
+
+                      <p className="text-[var(--muted-light)] text-sm leading-relaxed">
+                        {service.description}
+                      </p>
+
+                      <ul className="space-y-2 pt-4 border-t border-[var(--line-light)]">
+                        {service.features.map((feat) => (
+                          <li
+                            key={feat}
+                            className="flex items-center gap-2.5 text-xs sm:text-sm text-[var(--navy)]"
+                          >
+                            <CheckCircle2
+                              strokeWidth={1.75}
+                              className="w-4 h-4 text-[var(--wolet-blue)] shrink-0"
+                            />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                  <div className="p-4 sm:p-5 lg:p-7 space-y-2.5 sm:space-y-3.5">
-                    <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#14243A]">{service.title}</h3>
-                    <p className="text-xs font-semibold text-[#0759A6] uppercase tracking-wider">{service.subtitle}</p>
-                    <p className="text-[#667085] text-sm leading-relaxed">{service.description}</p>
 
-                    <div className="space-y-1.5 sm:space-y-2 pt-2.5 sm:pt-3 border-t border-slate-100">
-                      {service.features.map((feat, fIdx) => (
-                        <div key={fIdx} className="flex items-center space-x-2 text-xs sm:text-sm text-slate-700">
-                          <CheckCircle className="w-4 h-4 text-[#0759A6] shrink-0" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
+                  <div className="px-6 sm:px-7 pb-6 sm:pb-7">
+                    <PillLink to={service.link} variant="primary" className="w-full">
+                      {service.cta}
+                    </PillLink>
                   </div>
-                </div>
-
-                <div className="p-4 sm:p-5 lg:p-7 pt-0">
-                  <Link
-                    to={service.link}
-                    className="w-full min-h-[44px] sm:min-h-[48px] flex items-center justify-center space-x-2 bg-[#FFD21F] hover:bg-[#f6c612] text-[#0143B0] font-bold py-2.5 sm:py-3 px-4 rounded-xl shadow-sm transition-all text-sm"
-                  >
-                    <span>Learn More</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </Link>
-                </div>
-              </article>
+                </article>
+              </Reveal>
             ))}
           </div>
+
+          {/* Comparison Table */}
+          <Reveal delay={0.1}>
+            <div className="bg-white rounded-[20px] border border-[var(--line-light)] overflow-hidden">
+              <div className="px-6 py-5 border-b border-[var(--line-light)]">
+                <h3 className="font-display font-extrabold text-lg text-[var(--navy)]">
+                  Category Overview
+                </h3>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-[var(--line-light)] bg-[var(--paper)] text-xs uppercase tracking-[0.08em] text-[var(--wolet-blue)]">
+                      <th className="py-3.5 px-6 font-bold">Category</th>
+                      <th className="py-3.5 px-6 font-bold">Capacity</th>
+                      <th className="py-3.5 px-6 font-bold">Best Suited For</th>
+                      <th className="py-3.5 px-6 font-bold">Focus Areas</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--line-light)] bg-white">
+                    {servicesList.map((item) => (
+                      <tr key={item.id} className="hover:bg-[var(--paper)]/70 transition-colors">
+                        <td className="py-4 px-6 font-bold text-[var(--navy)] whitespace-nowrap">
+                          {item.title}
+                        </td>
+                        <td className="py-4 px-6 text-[var(--navy)] tabular-nums whitespace-nowrap">
+                          {item.capacity}
+                        </td>
+                        <td className="py-4 px-6 text-[var(--muted-light)]">{item.bestFor}</td>
+                        <td className="py-4 px-6 text-[var(--muted-light)] whitespace-nowrap">
+                          Colombo, Gampaha, Kalutara
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Footer Callout */}
-      <section className="py-8 sm:py-14 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-5xl mx-auto mobile-px sm:px-6 text-center space-y-4 sm:space-y-5">
-          <h3 className="text-lg sm:text-2xl font-bold text-[#14243A]">Ready to explore smart transit with WOLET?</h3>
-          <p className="text-[#667085] max-w-xl mx-auto text-sm sm:text-base">
-            WOLET is a mobility platform connecting passengers with independent driver-partners across Sri Lanka. Building smarter mobility for tomorrow.
+      {/* Conversion Callout (--wolet-blue) */}
+      <section className="wolet-section-pad bg-[var(--wolet-blue)] text-white">
+        <div className="wolet-container max-w-4xl text-center space-y-6">
+          <h2 className="wolet-section-h2 text-white">
+            Ready to ride or drive with <span className="text-[var(--wolet-yellow)]">WOLET</span>?
+          </h2>
+          <p className="text-[var(--muted-blue)] max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+            Plan your Sri Lankan route on the interactive map or apply to join our independent driver-partner network.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-2.5 sm:gap-4 max-w-md sm:max-w-none mx-auto">
-            <Link
-              to="/ride"
-              className="inline-flex items-center justify-center bg-[#0759A6] hover:bg-[#064a8c] text-white font-bold px-6 sm:px-8 min-h-[44px] sm:min-h-[48px] rounded-xl shadow-md text-sm transition-all w-full sm:w-auto"
-            >
-              Explore Ride Options
-            </Link>
-            <Link
-              to="/drive"
-              className="inline-flex items-center justify-center bg-[#FFD21F] hover:bg-[#f6c612] text-[#0143B0] font-bold px-6 sm:px-8 min-h-[44px] sm:min-h-[48px] rounded-xl shadow-md text-sm transition-all w-full sm:w-auto"
-            >
-              Drive with WOLET
-            </Link>
+          <div className="flex flex-col sm:flex-row justify-center gap-3.5 pt-2">
+            <PillLink to="/ride" variant="primary">
+              Book a Ride
+            </PillLink>
+            <PillLink to="/drive" variant="outline-blue">
+              Become a Driver
+            </PillLink>
           </div>
         </div>
       </section>

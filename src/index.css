@@ -1,8 +1,31 @@
 @import "tailwindcss";
 
+:root {
+  --wolet-blue: #0152A7;
+  --wolet-yellow: #FDD207;
+  --blue-dark: #013D7D;
+  --yellow-dark: #E6BE00;
+  --navy: #0B2545;
+  --paper: #F7F6F2;
+  --white: #FFFFFF;
+  --muted-light: #5B6B82;
+  --muted-blue: #D6E4F5;
+  --line-light: rgba(11, 37, 69, 0.10);
+  --line-blue: rgba(255, 255, 255, 0.15);
+}
+
 @theme {
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-wolet-blue: var(--wolet-blue);
+  --color-wolet-yellow: var(--wolet-yellow);
+  --color-blue-dark: var(--blue-dark);
+  --color-yellow-dark: var(--yellow-dark);
+  --color-navy: var(--navy);
+  --color-paper: var(--paper);
+  --color-muted-light: var(--muted-light);
+  --color-muted-blue: var(--muted-blue);
 }
 
 @layer base {
@@ -16,13 +39,28 @@
   body {
     overflow-x: clip;
     font-family: var(--font-sans);
-    color: #14243A;
-    background-color: #FFFFFF;
+    color: var(--navy);
+    background-color: var(--paper);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
     text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--wolet-blue);
+    outline-offset: 2px;
+  }
+
+  .wolet-blue-surface :focus-visible,
+  .wolet-blue-surface:focus-visible {
+    outline: 2px solid var(--wolet-yellow);
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -40,39 +78,117 @@
   }
 }
 
-.fluid-hero-title {
-  font-size: clamp(1.875rem, calc(1.45rem + 2.5vw), 3.5rem);
-  line-height: 1.1;
+.wolet-hero-h1 {
+  font-size: clamp(2.625rem, 5.4vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 800;
 }
 
-.fluid-page-title {
-  font-size: clamp(1.625rem, calc(1.25rem + 2.1vw), 3.125rem);
-  line-height: 1.14;
+.wolet-page-h1 {
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
 }
 
-.fluid-section-title {
-  font-size: clamp(1.375rem, calc(1.08rem + 1.55vw), 2.35rem);
-  line-height: 1.18;
+.wolet-section-h2 {
+  font-size: clamp(2rem, 3.3vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
 }
 
-/* Adaptive mobile container padding (320-374px: 16px, 375-399px: 18px, 400-639px: 20px) */
-@media (max-width: 374px) {
-  .mobile-px {
-    padding-left: 16px;
-    padding-right: 16px;
+.wolet-container {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .wolet-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 
-@media (min-width: 375px) and (max-width: 399px) {
-  .mobile-px {
-    padding-left: 18px;
-    padding-right: 18px;
+.wolet-section-pad {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+@media (min-width: 768px) {
+  .wolet-section-pad {
+    padding-top: 120px;
+    padding-bottom: 120px;
   }
 }
 
-@media (min-width: 400px) and (max-width: 639px) {
-  .mobile-px {
-    padding-left: 20px;
-    padding-right: 20px;
+/* Blue outline typography for secondary marquee row */
+.wolet-text-outline-blue {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--wolet-blue);
+}
+
+/* Smooth GPU-only infinite marquee tracks (30-40s loop) */
+@keyframes wolet-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wolet-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.wolet-marquee-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: wolet-marquee-left 34s linear infinite;
+}
+
+.wolet-marquee-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: wolet-marquee-right 38s linear infinite;
+}
+
+.wolet-marquee-host:hover .wolet-marquee-left,
+.wolet-marquee-host:hover .wolet-marquee-right,
+.wolet-marquee-host:focus-within .wolet-marquee-left,
+.wolet-marquee-host:focus-within .wolet-marquee-right {
+  animation-play-state: paused;
+}
+
+@keyframes wolet-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.wolet-phone-float {
+  animation: wolet-float 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wolet-marquee-left,
+  .wolet-marquee-right,
+  .wolet-phone-float {
+    animation: none;
   }
 }

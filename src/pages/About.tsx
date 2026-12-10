@@ -1,148 +1,214 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, Target, Heart, Eye } from 'lucide-react';
-import colomboLotusHeroImg from '../assets/images/colombo-lotus-hero.png';
+import { ShieldCheck, Target, Heart, Eye, MapPin } from 'lucide-react';
+import { usePageMetadata } from '../hooks/usePageMetadata';
+import { Reveal, SafeImage, PillLink } from '../components/MotionPrimitives';
+// REPLACE WITH REAL WOLET PHOTO
 import colomboLotusCityscapeImg from '../assets/images/colombo-lotus-cityscape.png';
 
 export default function About() {
-  return (
-    <div className="bg-white text-[#14243A]">
-      {/* Hero Banner */}
-      <section className="relative bg-[#0143B0] text-white py-7 sm:py-16 lg:py-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={colomboLotusHeroImg}
-            alt="Colombo cityscape and Lotus Tower"
-            decoding="async"
-            className="w-full h-full object-cover object-center opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0143B0] via-[#0143B0]/90 to-[#0143B0]/55" />
-        </div>
+  usePageMetadata({
+    title: 'About WOLET – Mobility Across Sri Lanka',
+    description:
+      'Learn about WOLET, our vision and mission, core safety standards, and our operational focus in Colombo, Gampaha, and Kalutara.',
+  });
 
-        <div className="relative z-10 max-w-7xl mx-auto mobile-px sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-2.5 sm:space-y-4">
-            <h1 className="fluid-page-title font-extrabold tracking-tight">
-              About <span className="text-[#FFD21F]">WOLET</span>
+  const values = [
+    {
+      num: '01',
+      icon: ShieldCheck,
+      title: 'Safety First',
+      desc: 'We prioritize passenger and driver security through clear verification standards, respectful trip guidelines, and responsive local support.',
+    },
+    {
+      num: '02',
+      icon: Heart,
+      title: 'Built Around Drivers',
+      desc: 'Supporting independent driver-partners across Sri Lanka with respectful collaboration and straightforward subscription plans.',
+    },
+    {
+      num: '03',
+      icon: Target,
+      title: 'Transparent Fares',
+      desc: 'Removing guesswork with clear route previews, straightforward policies, and honest communication on every trip.',
+    },
+  ];
+
+  const districts = [
+    { name: 'Colombo', focus: 'Commercial center, urban corridors, and daily commuter networks.' },
+    { name: 'Gampaha', focus: 'Suburban residential hubs, airport access, and regional routes.' },
+    { name: 'Kalutara', focus: 'Coastal transit corridors connecting southern suburbs to Colombo.' },
+  ];
+
+  return (
+    <div className="bg-[var(--paper)] text-[var(--navy)]">
+      {/* Hero Banner (--wolet-blue) */}
+      <section className="bg-[var(--wolet-blue)] text-white py-14 sm:py-20 lg:py-24">
+        <div className="wolet-container">
+          <div className="max-w-3xl space-y-4">
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--wolet-yellow)]">
+              Your Smart Transit Partner
+            </p>
+            <h1 className="wolet-page-h1 text-white">
+              About <span className="text-[var(--wolet-yellow)]">WOLET.</span>
             </h1>
-            <p className="text-sm sm:text-lg lg:text-xl text-white/90 font-medium">
-              A Smarter Way to Move Across Sri Lanka.
+            <p className="text-sm sm:text-lg text-[var(--muted-blue)] max-w-2xl leading-relaxed">
+              A clearer, dependable way to connect passengers and independent driver-partners across Sri Lanka.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Main Content + Vision & Mission Section */}
-      <section className="py-8 sm:py-14 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto mobile-px sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-4 sm:space-y-6">
-              <span className="inline-block bg-[#0759A6]/10 text-[#0759A6] font-semibold px-3 py-1 rounded-full text-xs uppercase tracking-wider">
-                Who We Are
-              </span>
-              <h2 className="fluid-section-title font-extrabold text-[#14243A]">
-                Pioneering Next-Generation Mobility in Sri Lanka
-              </h2>
-              <p className="text-[#667085] leading-relaxed text-sm sm:text-base">
-                WOLET is a mobility platform connecting passengers with independent driver-partners across Sri Lanka. Building smarter mobility for tomorrow.
-              </p>
+      {/* Main Content + Vision & Mission (--paper) */}
+      <section className="wolet-section-pad bg-[var(--paper)]">
+        <div className="wolet-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <Reveal className="lg:col-span-6 space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--wolet-blue)]">
+                  Who We Are
+                </p>
+                <h2 className="wolet-section-h2 text-[var(--navy)]">
+                  Built for everyday travel in Sri Lanka.
+                </h2>
+                <p className="text-[var(--muted-light)] leading-relaxed text-sm sm:text-base">
+                  WOLET is a Sri Lankan mobility platform connecting passengers with independent driver-partners across urban and suburban routes.
+                </p>
+              </div>
 
-              {/* Vision & Mission Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 pt-1">
-                <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 sm:space-y-2 shadow-sm">
-                  <div className="flex items-center space-x-2.5 text-[#0143B0] font-bold">
-                    <span className="w-8 h-8 rounded-lg bg-[#FFD21F]/30 flex items-center justify-center text-[#0143B0] shrink-0">
-                      <Eye className="w-4 h-4" />
+              <div className="space-y-4 pt-2 border-t border-[var(--line-light)]">
+                <div className="p-5 rounded-[20px] bg-white border border-[var(--line-light)] space-y-2">
+                  <div className="flex items-center gap-2.5 text-[var(--navy)] font-bold">
+                    <span className="w-8 h-8 rounded-[10px] bg-[var(--wolet-yellow)] flex items-center justify-center text-[var(--navy)] shrink-0">
+                      <Eye strokeWidth={1.75} className="w-4 h-4" />
                     </span>
-                    <span className="text-sm uppercase tracking-wider">Our Vision</span>
+                    <span className="text-xs uppercase tracking-[0.08em] text-[var(--wolet-blue)]">
+                      Our Vision
+                    </span>
                   </div>
-                  <p className="text-sm sm:text-base font-medium text-[#14243A] sm:pl-10 lg:pl-10">
-                    To be Sri Lanka's most trusted and innovative mobility platform.
+                  <p className="text-sm sm:text-base font-medium text-[var(--navy)]">
+                    To be Sri Lanka&apos;s most trusted local mobility platform.
                   </p>
                 </div>
 
-                <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 sm:space-y-2 shadow-sm">
-                  <div className="flex items-center space-x-2.5 text-[#0143B0] font-bold">
-                    <span className="w-8 h-8 rounded-lg bg-[#FFD21F]/30 flex items-center justify-center text-[#0143B0] shrink-0">
-                      <Target className="w-4 h-4" />
+                <div className="p-5 rounded-[20px] bg-white border border-[var(--line-light)] space-y-2">
+                  <div className="flex items-center gap-2.5 text-[var(--navy)] font-bold">
+                    <span className="w-8 h-8 rounded-[10px] bg-[var(--wolet-yellow)] flex items-center justify-center text-[var(--navy)] shrink-0">
+                      <Target strokeWidth={1.75} className="w-4 h-4" />
                     </span>
-                    <span className="text-sm uppercase tracking-wider">Our Mission</span>
+                    <span className="text-xs uppercase tracking-[0.08em] text-[var(--wolet-blue)]">
+                      Our Mission
+                    </span>
                   </div>
-                  <p className="text-sm sm:text-base font-medium text-[#14243A] sm:pl-10 lg:pl-10">
+                  <p className="text-sm sm:text-base font-medium text-[var(--navy)]">
                     To provide a convenient and transparent transport experience for everyone.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-1">
-                <Link
-                  to="/drive"
-                  className="inline-flex items-center justify-center space-x-2 bg-[#FFD21F] hover:bg-[#f6c612] text-[#0143B0] font-bold px-6 sm:px-7 min-h-[44px] sm:min-h-[48px] rounded-xl shadow-md transition-all text-sm w-full sm:w-auto"
-                >
-                  <span>Join Our Partner Network</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </Link>
+              <div className="pt-2 flex flex-col sm:flex-row gap-3.5">
+                <PillLink to="/drive" variant="primary">
+                  Become a Driver
+                </PillLink>
+                <PillLink to="/ride" variant="outline-light" showArrow={false}>
+                  Book a Ride
+                </PillLink>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-6">
-              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl sm:shadow-2xl border-2 sm:border-4 border-slate-100 aspect-[16/9] sm:aspect-[16/10] lg:aspect-[4/3] max-h-[210px] sm:max-h-none">
-                <img
-                  src={colomboLotusCityscapeImg}
-                  alt="Colombo Lotus Tower, Sri Lankan cityscape, and modern urban infrastructure"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-center"
+            <Reveal delay={0.08} className="lg:col-span-6">
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -bottom-4 -right-4 w-full h-full rounded-[20px] bg-[var(--wolet-yellow)]"
                 />
+                <div className="relative rounded-[20px] overflow-hidden border border-[var(--line-light)] aspect-[4/3] bg-[var(--wolet-blue)]">
+                  {/* REPLACE WITH REAL WOLET PHOTO */}
+                  <SafeImage
+                    src={colomboLotusCityscapeImg}
+                    alt="Colombo Lotus Tower and Sri Lankan cityscape"
+                    width={800}
+                    height={600}
+                    className="w-full h-full object-cover object-center"
+                    fallbackTitle="Colombo Cityscape"
+                  />
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Core Values Section */}
-      <section className="py-8 sm:py-14 lg:py-20 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto mobile-px sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-12 space-y-2 sm:space-y-3">
-            <span className="inline-block bg-[#0759A6]/10 text-[#0759A6] font-semibold px-3 py-1 rounded-full text-xs uppercase tracking-wider">
-              Our Core Values
-            </span>
-            <h2 className="fluid-section-title font-extrabold text-[#14243A]">
-              What Drives WOLET Forward
-            </h2>
-            <p className="text-[#667085] text-sm sm:text-base">
-              Our foundational principles guide every journey, partnership, and technological advancement we build.
-            </p>
+      {/* Core Values (--wolet-blue) */}
+      <section className="wolet-section-pad bg-[var(--wolet-blue)] text-white">
+        <div className="wolet-container space-y-10">
+          <Reveal>
+            <div className="max-w-2xl space-y-2.5">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--wolet-yellow)]">
+                Our Core Values
+              </p>
+              <h2 className="wolet-section-h2 text-white">
+                What guides our work
+              </h2>
+              <p className="text-[var(--muted-blue)] text-sm sm:text-base leading-relaxed">
+                Our principles shape every journey, driver partnership, and policy we publish.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {values.map((val, idx) => {
+              const Icon = val.icon;
+              return (
+                <Reveal key={val.num} delay={idx * 0.06}>
+                  <div className="h-full bg-[var(--blue-dark)] p-6 sm:p-8 rounded-[20px] border border-[var(--line-blue)] space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold tracking-[0.12em] text-[var(--wolet-yellow)] tabular-nums">
+                        {val.num}
+                      </span>
+                      <div className="w-11 h-11 rounded-[12px] bg-[var(--wolet-yellow)] text-[var(--navy)] flex items-center justify-center">
+                        <Icon strokeWidth={1.75} className="w-5 h-5" />
+                      </div>
+                    </div>
+                    <h3 className="font-display text-lg sm:text-xl font-extrabold text-white">
+                      {val.title}
+                    </h3>
+                    <p className="text-[var(--muted-blue)] text-sm leading-relaxed">
+                      {val.desc}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-            <div className="bg-white p-4 sm:p-6 lg:p-8 rounded-2xl shadow-lg border border-slate-200 space-y-3 sm:space-y-4">
-              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#FFD21F]/20 flex items-center justify-center text-[#0759A6]">
-                <ShieldCheck className="w-5 h-5 sm:w-7 sm:h-7" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold text-[#14243A]">Safety First</h3>
-              <p className="text-[#667085] text-sm leading-relaxed">
-                We prioritize passenger and driver security through clear verification standards, respectful community guidelines, and responsive support.
+      {/* Operational Focus Areas (--paper) */}
+      <section className="wolet-section-pad bg-[var(--paper)]">
+        <div className="wolet-container space-y-8">
+          <Reveal>
+            <div className="max-w-2xl space-y-2">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--wolet-blue)]">
+                Operational Focus
               </p>
+              <h2 className="wolet-section-h2 text-[var(--navy)]">
+                Western Province Coverage
+              </h2>
             </div>
+          </Reveal>
 
-            <div className="bg-white p-4 sm:p-6 lg:p-8 rounded-2xl shadow-lg border border-slate-200 space-y-3 sm:space-y-4">
-              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#FFD21F]/20 flex items-center justify-center text-[#0759A6]">
-                <Heart className="w-5 h-5 sm:w-7 sm:h-7" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {districts.map((d) => (
+              <div
+                key={d.name}
+                className="p-6 rounded-[20px] bg-white border border-[var(--line-light)] space-y-2 hover:-translate-y-1 hover:border-[var(--wolet-blue)] transition-all duration-300"
+              >
+                <div className="flex items-center gap-2 text-[var(--navy)] font-bold">
+                  <MapPin strokeWidth={1.75} className="w-4 h-4 text-[var(--wolet-blue)] shrink-0" />
+                  <h3 className="font-display font-extrabold text-lg">{d.name}</h3>
+                </div>
+                <p className="text-sm text-[var(--muted-light)] leading-relaxed">{d.focus}</p>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-[#14243A]">Community Empowered</h3>
-              <p className="text-[#667085] text-sm leading-relaxed">
-                Empowering independent driver-partners with respectful collaboration and transparent opportunities.
-              </p>
-            </div>
-
-            <div className="bg-white p-4 sm:p-6 lg:p-8 rounded-2xl shadow-lg border border-slate-200 space-y-3 sm:space-y-4">
-              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#FFD21F]/20 flex items-center justify-center text-[#0759A6]">
-                <Target className="w-5 h-5 sm:w-7 sm:h-7" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold text-[#14243A]">Transparent Innovation</h3>
-              <p className="text-[#667085] text-sm leading-relaxed">
-                Clearing away complexity with intuitive digital experiences and clear communication at every step.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
