@@ -36,7 +36,7 @@ function loadLeaflet(): Promise<LeafletApi> {
   if (window.L) return Promise.resolve(window.L);
   if (leafletLoader) return leafletLoader;
 
-  leafletLoader = new Promise((resolve, reject) => {
+  const loader = new Promise<LeafletApi>((resolve, reject) => {
     const cssId = 'wolet-leaflet-css';
     if (!document.getElementById(cssId)) {
       const link = document.createElement('link');
@@ -65,7 +65,8 @@ function loadLeaflet(): Promise<LeafletApi> {
     throw error;
   });
 
-  return leafletLoader;
+  leafletLoader = loader;
+  return loader;
 }
 
 const COLOMBO_CENTER: [number, number] = [6.9271, 79.8612];
@@ -140,7 +141,7 @@ export default function RideMapPreview({ pickup, destination }: RideMapPreviewPr
       return;
     }
 
-    if (points.length === 2) {
+    if (pickup && destination) {
       map.fitBounds(points, { padding: [42, 42] });
       const controller = new AbortController();
       setRouteLoading(true);
