@@ -1,65 +1,53 @@
 @import "tailwindcss";
 
+@theme {
+  --color-wolet-blue: #0152A7;
+  --color-wolet-yellow: #FDD207;
+  --color-wolet-dark: #013D7D;
+  --color-wolet-navy: #0B2545;
+  --color-wolet-paper: #F7F6F2;
+  --color-wolet-muted: #D6E4F5;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
 :root {
   --wolet-blue: #0152A7;
   --wolet-yellow: #FDD207;
-  --blue-dark: #013D7D;
-  --yellow-dark: #E6BE00;
-  --navy: #0B2545;
-  --paper: #F7F6F2;
-  --white: #FFFFFF;
-  --muted-light: #5B6B82;
-  --muted-blue: #D6E4F5;
-  --line-light: rgba(11, 37, 69, 0.10);
-  --line-blue: rgba(255, 255, 255, 0.15);
-}
-
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Montserrat", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-  --color-wolet-blue: var(--wolet-blue);
-  --color-wolet-yellow: var(--wolet-yellow);
-  --color-blue-dark: var(--blue-dark);
-  --color-yellow-dark: var(--yellow-dark);
-  --color-navy: var(--navy);
-  --color-paper: var(--paper);
-  --color-muted-light: var(--muted-light);
-  --color-muted-blue: var(--muted-blue);
+  --wolet-dark: #013D7D;
+  --wolet-navy: #0B2545;
+  --wolet-paper: #F7F6F2;
+  --wolet-muted: #D6E4F5;
 }
 
 @layer base {
   html {
     overflow-x: clip;
-    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     overflow-x: clip;
     font-family: var(--font-sans);
-    color: var(--navy);
-    background-color: var(--paper);
+    font-weight: 400;
+    color: var(--wolet-navy);
+    background-color: #ffffff;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   :focus-visible {
-    outline: 2px solid var(--wolet-blue);
-    outline-offset: 2px;
-  }
-
-  .wolet-blue-surface :focus-visible,
-  .wolet-blue-surface:focus-visible {
-    outline: 2px solid var(--wolet-yellow);
+    outline: 2px solid #FDD207;
     outline-offset: 2px;
   }
 
@@ -67,7 +55,6 @@
     html {
       scroll-behavior: auto;
     }
-
     *,
     *::before,
     *::after {
@@ -78,29 +65,8 @@
   }
 }
 
-.wolet-hero-h1 {
-  font-size: clamp(2.625rem, 5.4vw, 5.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  font-weight: 800;
-}
-
-.wolet-page-h1 {
-  font-size: clamp(2.25rem, 4vw, 4rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  font-weight: 800;
-}
-
-.wolet-section-h2 {
-  font-size: clamp(2rem, 3.3vw, 3.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 800;
-}
-
-.wolet-container {
-  max-width: 1240px;
+.section-container {
+  max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.25rem;
@@ -108,87 +74,20 @@
 }
 
 @media (min-width: 640px) {
-  .wolet-container {
+  .section-container {
     padding-left: 2rem;
     padding-right: 2rem;
   }
 }
 
-.wolet-section-pad {
-  padding-top: 72px;
-  padding-bottom: 72px;
+.hero-headline {
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  line-height: 1.12;
+  font-weight: 700;
 }
 
-@media (min-width: 768px) {
-  .wolet-section-pad {
-    padding-top: 120px;
-    padding-bottom: 120px;
-  }
-}
-
-/* Blue outline typography for secondary marquee row */
-.wolet-text-outline-blue {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--wolet-blue);
-}
-
-/* Smooth GPU-only infinite marquee tracks (30-40s loop) */
-@keyframes wolet-marquee-left {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes wolet-marquee-right {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.wolet-marquee-left {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: wolet-marquee-left 34s linear infinite;
-}
-
-.wolet-marquee-right {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: wolet-marquee-right 38s linear infinite;
-}
-
-.wolet-marquee-host:hover .wolet-marquee-left,
-.wolet-marquee-host:hover .wolet-marquee-right,
-.wolet-marquee-host:focus-within .wolet-marquee-left,
-.wolet-marquee-host:focus-within .wolet-marquee-right {
-  animation-play-state: paused;
-}
-
-@keyframes wolet-float {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -8px, 0);
-  }
-}
-
-.wolet-phone-float {
-  animation: wolet-float 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wolet-marquee-left,
-  .wolet-marquee-right,
-  .wolet-phone-float {
-    animation: none;
-  }
+.section-heading {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  line-height: 1.2;
+  font-weight: 700;
 }

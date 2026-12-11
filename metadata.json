@@ -1,6 +1,6 @@
 {
-  "name": "WOLET - Your Smart Transit Partner",
-  "description": "Sri Lanka's upcoming smart transit and ride-hailing experience connecting passengers with independent driver-partners.",
+  "name": "WOLET — Your Smart Transit Partner",
+  "description": "Official website for WOLET, a Sri Lankan mobility brand connecting passengers with independent driver-partners in Colombo, Gampaha, and Kalutara.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

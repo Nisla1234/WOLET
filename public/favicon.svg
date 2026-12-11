@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0152A7"/>
-  <!-- Location pin "O" mark from official WOLET logo -->
-  <path
-    d="M32 10C21.5066 10 13 18.5066 13 29C13 42.2 32 55 32 55C32 55 51 42.2 51 29C51 18.5066 42.4934 10 32 10Z"
-    fill="#FDD207"
-  />
-  <circle cx="32" cy="28.5" r="8" fill="#0152A7"/>
-</svg>
